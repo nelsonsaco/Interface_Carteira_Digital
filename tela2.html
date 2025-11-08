@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Escolha</title>
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+    }
+
+    main {
+      text-align: center;
+    }
+
+    h1 {
+      color: #fff;
+      margin-bottom: 2rem;
+    }
+
+    .cards {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      width: 200px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: #f0f0f0;
+      cursor: pointer;
+    }
+
+    .card h2 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .card p {
+      margin-bottom: 1.5rem;
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .card button {
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 10px;
+      background: #6a11cb;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .card button:hover {
+      background: #2575fc;
+    }
+
+    @media(max-width: 480px) {
+      .cards {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Escolha seu tipo de conta</h1>
+    <div class="cards">
+      <div class="card" id="userCard">
+        <h2>Usuário Comum</h2>
+        <p>Acesso padrão aos recursos.</p>
+        <button type="button">Selecionar</button>
+      </div>
+      <div class="card" id="adminCard">
+        <h2>Administrador</h2>
+        <p>Acesso completo aos recursos.</p>
+        <button type="button">Selecionar</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const userCard = document.getElementById("userCard");
+    const adminCard = document.getElementById("adminCard");
+
+    userCard.querySelector("button").addEventListener("click", () => {
+      alert("Você escolheu: Usuário Comum");
+    });
+
+    adminCard.querySelector("button").addEventListener("click", () => {
+      alert("Você escolheu: Administrador");
+    });
+  </script>
+</body>
+</html>

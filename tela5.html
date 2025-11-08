@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transações</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f5f6fa;
+      padding: 2rem;
+    }
+
+    h1 {
+      margin-bottom: 1.5rem;
+      color: #333;
+      text-align: center;
+    }
+
+    .transaction-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .transaction {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .transaction:hover {
+      transform: translateY(-3px);
+    }
+
+    .transaction .info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .transaction .info .name {
+      font-weight: 500;
+      color: #333;
+    }
+
+    .transaction .info .date {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .transaction .amount {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .entrada {
+      color: #2ecc71;
+    }
+
+    .saida {
+      color: #e74c3c;
+    }
+
+    .details-btn {
+      padding: 0.4rem 0.8rem;
+      background: #4cafef;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-left: 1rem;
+    }
+
+    .details-btn:hover {
+      background: #3390d0;
+    }
+
+    @media(max-width: 480px) {
+      .transaction {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      .details-btn {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Transações Recentes</h1>
+  <div class="transaction-list">
+    <div class="transaction entrada">
+      <div class="info">
+        <span class="name">Recebido de João</span>
+        <span class="date">08/11/2025</span>
+      </div>
+      <div class="amount">+ 5.000,00 AKZ</div>
+      <button class="details-btn" onclick="detalhes('Recebido de João', '+5.000,00 AKZ', '08/11/2025')">Ver mais detalhes</button>
+    </div>
+
+    <div class="transaction saida">
+      <div class="info">
+        <span class="name">Pago a Maria</span>
+        <span class="date">07/11/2025</span>
+      </div>
+      <div class="amount">- 2.000,00 AKZ</div>
+      <button class="details-btn" onclick="detalhes('Pago a Maria', '-2.000,00 AKZ', '07/11/2025')">Ver mais detalhes</button>
+    </div>
+
+    <div class="transaction entrada">
+      <div class="info">
+        <span class="name">Recebido de Pedro</span>
+        <span class="date">06/11/2025</span>
+      </div>
+      <div class="amount">+ 1.500,00 AKZ</div>
+      <button class="details-btn" onclick="detalhes('Recebido de Pedro', '+1.500,00 AKZ', '06/11/2025')">Ver mais detalhes</button>
+    </div>
+
+    <div class="transaction saida">
+      <div class="info">
+        <span class="name">Pagamento Netflix</span>
+        <span class="date">05/11/2025</span>
+      </div>
+      <div class="amount">- 1.200,00 AKZ</div>
+      <button class="details-btn" onclick="detalhes('Pagamento Netflix', '-1.200,00 AKZ', '05/11/2025')">Ver mais detalhes</button>
+    </div>
+  </div>
+
+  <script>
+    function detalhes(nome, valor, data) {
+      alert(`Detalhes da transação:\nNome: ${nome}\nValor: ${valor}\nData: ${data}`);
+    }
+  </script>
+</body>
+</html>

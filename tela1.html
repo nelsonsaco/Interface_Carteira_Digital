@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Cadastro</title>
+
+  <style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-image: linear-gradient(135deg,#6a11cb,#2575fc);
+    }
+
+    .card{
+        background:#fff;
+        padding: 32px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width:100%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #6a11cb;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 10px;
+  background: #6a11cb;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background: #2575fc;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+    border-radius: 15px;
+  }
+}
+    
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card">
+      <h1>Criar Conta</h1>
+      <form id="cadastroForm" novalidate>
+        <label for="nome">Nome completo</label>
+        <input id="nome" name="nome" type="text" placeholder="Teu nome completo" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="exemplo@teuemail.com" required>
+
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" placeholder="" required>
+
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('cadastroForm');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nome = form.nome.value.trim();
+      const email = form.email.value.trim();
+      const senha = form.senha.value.trim();
+
+      if(!nome || !email || !senha) {
+        alert("Preencha todos os campos!");
+        return;
+      }
+
+    
+      alert(`Cadastro realizado com sucesso!Nome: ${nome} Email: ${email}`);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
